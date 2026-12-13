@@ -1,0 +1,53 @@
+---
+layout: layouts/base.njk
+title: "The Roast Log Journal | Brasswick Roasting Co. blog"
+description: "Notes from the roastery: what we pay farms, how to read a roast curve, when to open a bag, how to brew it, Mabel the 1962 drum roaster, and Tuesday packing."
+pagination:
+  data: collections.post
+  size: 6
+  reverse: true
+permalink: "/blog/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber + 1 }}/{% endif %}"
+---
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="kicker">The journal</p>
+      <h1>Notes from the bench, written between batches.</h1>
+      <p class="lead">What we paid, how we roasted it, and what we learned behind other people's espresso machines. A new entry every six weeks or so, on a Monday, after Mabel cools down.</p>
+    </div>
+  </section>
+
+  <section class="section section--flush" aria-label="Latest posts">
+    <div class="wrap">
+      <div class="post-grid">
+        {% for post in pagination.items %}
+          <article class="post-card">
+            <img class="post-card__img" src="{{ ('/assets/' + post.data.cover) | url }}" alt="{{ post.data.alt }}" width="1200" height="720" loading="lazy">
+            <div class="post-card__body">
+              <p class="post-card__tag">Journal</p>
+              <h2><a href="{{ post.url | url }}">{{ post.data.title }}</a></h2>
+              <p>{{ post.data.description }}</p>
+              <p class="post-meta"><span>Brasswick</span><span>{{ post.date | postDate }}</span></p>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+
+      <nav class="pagination" aria-label="Blog pages">
+        {% if pagination.href.previous %}<a class="pagination__step" href="{{ pagination.href.previous | url }}"><span aria-hidden="true">&larr;</span> Newer</a>{% endif %}
+        {% if pagination.href.next %}<a class="pagination__step pagination__step--older" href="{{ pagination.href.next | url }}">Older <span aria-hidden="true">&rarr;</span></a>{% endif %}
+      </nav>
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="cta-title">
+    <div class="wrap cta__inner">
+      <h2 id="cta-title">Taste what we write about.</h2>
+      <p>Every coffee in the journal is on the bench this month. Your first bag ships Tuesday.</p>
+      <div class="actions">
+        <a class="btn btn--light btn--lg" href="{{ '/shop/' | url }}">Shop the bench</a>
+        <a class="btn btn--outline-light btn--lg" href="{{ '/contact/' | url }}">Write to us</a>
+      </div>
+    </div>
+  </section>
+</main>

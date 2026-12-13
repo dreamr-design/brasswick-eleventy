@@ -1,0 +1,25 @@
+---
+layout: layouts/base.njk
+---
+<main id="main">
+  <article class="post">
+    <header class="page-hero post-hero">
+      <div class="wrap post-wrap">
+        <p class="kicker">The journal</p>
+        <h1>{{ title }}</h1>
+        <p class="lead">{{ description }}</p>
+        <p class="post-meta"><span>Brasswick Roasting Co.</span><span>{{ page.date | postDate }}</span></p>
+      </div>
+    </header>
+
+    <div class="wrap post-wrap">
+      <img class="post-lead" src="{{ ('/assets/' + cover) | url }}" alt="{{ alt }}" width="1200" height="720">
+
+      <div class="post-body">
+        {{ content | safe }}
+      </div>
+
+      <p class="post-back"><a href="{{ '/blog/' | url }}"><span aria-hidden="true">&larr;</span> Back to the journal</a></p>
+    </div>
+  </article>
+</main>

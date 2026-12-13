@@ -1,0 +1,13 @@
+{
+  "name": "coffee-roaster",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Brasswick Roasting Co.: an Eleventy site",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "eleventy"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.0.0"
+  }
+}
